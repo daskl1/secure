@@ -1,0 +1,31 @@
+# Пути к защищаемым файлам/каталогам.
+protected_paths: []
+
+# Настройки блочного хеширования
+block_config:
+  size: 65536           # размер блока в байтах (64 КБ)
+  algorithm: sha256     # на данный момент поддерживается только SHA-256
+
+# Пороги обнаружения атаки типа ransomware
+ransomware_thresholds:
+  files_count: 10              # минимальное число изменённых файлов во временном окне
+  time_window: 10              # длина временного окна в секундах
+  block_change_percent: 70     # доля изменённых блоков для срабатывания (%)
+  entropy_threshold: 7.5       # порог энтропии (0..8)
+
+# Мониторинг файловой системы
+monitoring:
+  fallback_interval: 60        # интервал резервного сканирования (сек)
+  use_inotify: true            # использовать inotify для событий в реальном времени
+
+# Защита
+prevention:
+  use_immutable: true          # ставить chattr +i на эталонные файлы
+                               # (atака отвергается ядром, не доходя до ФС)
+  auto_unlock_in_update: true  # снимать +i на время режима UPDATE
+  immutable_log: true          # ставить chattr +a на лог-файл
+
+# Пути runtime-ресурсов
+storage_path: /var/lib/secure_fs_guard/storage
+log_path:     /var/log/secure_fs_guard/system.log
+ipc_socket:   /var/run/secure_fs_guard.sock

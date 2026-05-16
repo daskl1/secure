@@ -1,0 +1,6 @@
+# Daemon
+PyYAML>=6.0
+inotify>=0.2.10
+
+# GUI
+PyQt5>=5.15.0
